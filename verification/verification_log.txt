@@ -1,0 +1,43 @@
+=== [1/4] cleanroom_verify_R3316.py ===
+=== INDEPENDENT PYTHON CLEAN-ROOM AUDIT: PASSED 100% ===
+p = 313 (prime, 4*313 = (-35)^2 + 27*1^2, L = -35)
+Total edges partitioned: 48828 (48,828 = C(313, 2))
+|S0| = 52 (Color 0, triangles across ALL 313 vertices = 0)
+|S1| = 52 (Color 1, triangles across ALL 313 vertices = 0)
+|S2| = 208 (Color 2 = cubic non-residues C_1 U C_2, symmetric & vertex-transitive)
+
+=== [2/4] cleanroom_verify_omega_313.cpp ===
+=== INDEPENDENT C++ DUAL-ALGORITHM EXACT CLIQUE AUDIT ===
+Algo A (Bron-Kerbosch Pivot): exact omega(Color 2) = 15
+Algo B (Tomita MCQ Coloring): exact omega(Color 2) = 15
+Explicit K_15 witness in Color 2 (all 105 pairs verified cubic non-residues): 0, 2, 12, 28, 90, 159, 74, 15, 291, 155, 287, 78, 100, 221, 304
+>>> 100% CERTIFIED: omega(Color 2) == 15 (STRICTLY K_16-FREE) -> R(3, 3, 16) >= 314! <<<
+
+=== [3/4] verify_prop4_table1.py ===
+Total primes p = 1 (mod 6), p < 500: 45
+SAT (16): [7, 13, 19, 37, 61, 67, 73, 79, 97, 139, 157, 193, 199, 241, 277, 313]
+UNSAT (29): [31, 43, 103, 109, 127, 151, 163, 181, 211, 223, 229, 271, 283, 307, 331, 337, 349, 367, 373, 379, 397, 409, 421, 433, 439, 457, 463, 487, 499]
+PROPOSITION 4 VERIFIED 100%.
+
+=== [4/4] verify_table1_cliques.cpp ===
+=== TABLE 1 EXACT CLIQUE NUMBER AUDIT (19 PRIMES) ===
+p = 151 : omega(C_1 U C_2) = 11 (OK)
+p = 157 : omega(C_1 U C_2) = 11 (OK)
+p = 163 : omega(C_1 U C_2) = 10 (OK)
+p = 181 : omega(C_1 U C_2) = 11 (OK)
+p = 193 : omega(C_1 U C_2) = 13 (OK)
+p = 199 : omega(C_1 U C_2) = 13 (OK)
+p = 211 : omega(C_1 U C_2) = 11 (OK)
+p = 229 : omega(C_1 U C_2) = 11 (OK)
+p = 241 : omega(C_1 U C_2) = 14 (OK)
+p = 271 : omega(C_1 U C_2) = 14 (OK)
+p = 277 : omega(C_1 U C_2) = 15 (OK)
+p = 283 : omega(C_1 U C_2) = 13 (OK)
+p = 313 : omega(C_1 U C_2) = 15 (OK)
+p = 331 : omega(C_1 U C_2) = 14 (OK)
+p = 337 : omega(C_1 U C_2) = 14 (OK)
+p = 367 : omega(C_1 U C_2) = 15 (OK)
+p = 373 : omega(C_1 U C_2) = 14 (OK)
+p = 379 : omega(C_1 U C_2) = 17 (OK)
+p = 433 : omega(C_1 U C_2) = 15 (OK)
+ALL 19 TABLE 1 CLIQUE NUMBERS VERIFIED 100%.

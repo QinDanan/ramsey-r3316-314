@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.toc
+verify_omega_313
+verify_table1_cliques
+__pycache__/
+*.pyc
+.DS_Store

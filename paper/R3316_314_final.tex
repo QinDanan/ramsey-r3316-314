@@ -1,0 +1,258 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{22,68,132}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue,
+  pdftitle={A New Lower Bound R(3, 3, 16) >= 314 via Cubic Cyclotomy},
+  pdfauthor={Sen Cao}
+}
+
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\parindent}{15pt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+
+\title{\textbf{A New Lower Bound $R(3,3,16) \ge 314$\\ via Cubic Cyclotomy}}
+\author{Sen Cao}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an explicit cyclic $3$-edge-coloring of the complete graph $K_{313}$ avoiding monochromatic copies of $K_3$ in the first two colors and $K_{16}$ in the third color, establishing the new classical multicolor Ramsey lower bound
+\[
+  R(3,3,16) \ge 314.
+\]
+This improves by $21$ upon the previously implied lower bound $R(3,3,16) \ge 293$ (obtained from $R(3,15) \ge 74$ via the $4R - 3$ construction of Xu, Xie, Exoo, and Radziszowski) and by $23$ upon the explicit entry $291$ of Exoo and Tatarevic in Radziszowski's dynamic survey. Applying the same $4R - 3$ construction to our bound yields the four-color consequence $R(3,3,3,17) \ge 1253$. The construction assigns the cubic non-residues of $\F_{313}^*$ to the third color and partitions the cubic residue subgroup $C_0 \subset \F_{313}^*$ into two symmetric sum-free subsets of $\Z_{313}$. Of the $45$ primes $p \equiv 1 \pmod{6}$ below $500$, we show that exactly $16$ admit such a symmetric sum-free bipartition of $C_0$, with $p = 313$ the largest. The partition and triangle-free conditions are checked by a standalone Python script, while $\omega(G_2) = 15$ is certified by two distinct exact maximum-clique algorithms in C++.
+
+\medskip
+\noindent\textbf{Keywords:} Ramsey numbers, cyclic colorings, cubic residues, cyclotomic numbers, sum-free sets.\\
+\noindent\textbf{MSC 2020:} 05C55, 05D10, 11T22.
+\end{abstract}
+
+\section{Introduction}
+
+For integers $k_1, \dots, k_r \ge 2$, the classical multicolor Ramsey number $R(k_1, \dots, k_r)$ is the least integer $N$ such that every $r$-coloring of the edges of the complete graph $K_N$ contains a monochromatic copy of $K_{k_i}$ in color $i$ for some $1 \le i \le r$. A $(k_1, \dots, k_r; n)$-coloring is an $r$-edge-coloring of $K_n$ containing no monochromatic $K_{k_i}$ in color $i$ for any $i$; its existence proves $R(k_1, \dots, k_r) \ge n + 1$.
+
+In the three-color family $R(3,3,k)$, exact values are known only for $k \le 4$, namely $R(3,3,3) = 17$ and $R(3,3,4) = 30$; see Radziszowski's dynamic survey~\cite{Radziszowski2026}. For larger $k$, Table~XIb of~\cite{Radziszowski2026} lists the explicit lower bound $R(3,3,16) \ge 291$ due to Exoo and Tatarevic~\cite{ExooTatarevic2015}, obtained by color splitting of two-color circulant graphs. Note, however, that combining $R(3,15) \ge 74$ (Table~Ia of~\cite{Radziszowski2026}) with the general constructive inequality
+\begin{equation}\label{eq:xxer}
+  R(3, k_1, \dots, k_{r-1}, k_r + 1) \ge 4 R(k_1, \dots, k_{r-1}, k_r) - 3 \qquad (k_r \ge 4)
+\end{equation}
+of Xu, Xie, Exoo, and Radziszowski~\cite[Corollary~3]{XXER2004} already implies $R(3,3,16) \ge 4 \cdot 74 - 3 = 293$ (an explicit coloring achieving $293$ was also recently reported by Quantavane~\cite{Quantavane2026}). Recently, Dauth~\cite{Dauth2026} improved $R(3,3,k)$ for $k \in \{9,11,12,13,14\}$ by SAT-based color splitting of $(5,k)$-circulants, and for $k = 15$ by a vertex-addition construction built on a $k = 14$ split, leaving $R(3,3,10) \ge 150$ and $R(3,3,16)$ unchanged.
+
+Here we depart from $(5,k)$-circulant seeds and instead use the cubic cyclotomic structure of prime fields $\F_p$ with $p \equiv 1 \pmod{6}$. Our main result is the following lower bound.
+
+\begin{theorem}\label{thm:main}
+There exists a cyclic $(3,3,16; 313)$-coloring of $K_{313}$. Consequently,
+\[
+  R(3,3,16) \ge 314.
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} improves the implied lower bound $293$ by $21$ and the explicit Table~XIb entry $291$ by $23$. Applying~\eqref{eq:xxer} directly to Theorem~\ref{thm:main} yields a four-color consequence.
+
+\begin{corollary}\label{cor:fourcolor}
+$R(3,3,3,17) \ge 4 R(3,3,16) - 3 \ge 4 \cdot 314 - 3 = 1253$.
+\end{corollary}
+
+\section{Cubic Cyclotomy and the Construction on \texorpdfstring{$K_{313}$}{K\_313}}
+
+Let $p \equiv 1 \pmod{6}$ be a prime, and let $g$ be a primitive root modulo $p$. The multiplicative group $\F_p^*$ partitions into three cosets of the cubic residue subgroup:
+\[
+  C_0 = \{x^3 \bmod p : x \in \F_p^*\}, \qquad C_1 = g C_0, \qquad C_2 = g^2 C_0,
+\]
+each of size $(p-1)/3$. Since $3 \mid (p-1)/2$, we have $-1 \in C_0$, so every coset $C_j$ is symmetric ($-C_j = C_j$). Any symmetric subset $S \subset \Z_p \setminus \{0\}$ defines an undirected Cayley graph $\operatorname{Cay}(\Z_p, S)$ on vertex set $\Z_p = \{0,1,\dots,p-1\}$, where distinct vertices $u, v$ are adjacent if and only if $(v - u) \bmod p \in S$.
+
+A subset $S \subset \Z_p \setminus \{0\}$ is \emph{sum-free} if $(S + S) \cap S = \emptyset$ in $\Z_p$. For symmetric $S$, $\operatorname{Cay}(\Z_p, S)$ is triangle-free if and only if $S$ is sum-free. Hence, if $C_0$ admits a symmetric bipartition
+\[
+  C_0 = (\pm \Delta_1) \sqcup (\pm \Delta_2), \qquad \Delta_1, \Delta_2 \subseteq \left\{1, 2, \dots, \frac{p-1}{2}\right\}
+\]
+(allowing one of $\Delta_1, \Delta_2$ to be empty) such that $\pm\Delta_1$ and $\pm\Delta_2$ are sum-free in $\Z_p$, then coloring $\pm\Delta_1$ by color~$0$, $\pm\Delta_2$ by color~$1$, and $C_1 \cup C_2$ by color~$2$ yields a cyclic $(3, 3, \omega + 1; p)$-coloring of $K_p$, where $\omega = \omega(\operatorname{Cay}(\Z_p, C_1 \cup C_2))$.
+
+By classical cubic cyclotomy~\cite{BerndtEvansWilliams1998}, every prime $p \equiv 1 \pmod{3}$ admits a unique representation
+\begin{equation}\label{eq:gauss}
+  4p = L^2 + 27 M^2, \qquad L \equiv 1 \pmod{3}, \quad M > 0,
+\end{equation}
+and the cubic cyclotomic number $(0,0)_3 = |\{(x,y) \in C_0 \times C_0 : x + y \equiv 1 \pmod{p}\}|$ satisfies
+\begin{equation}\label{eq:cyclo}
+  (0,0)_3 = \frac{p - 8 + L}{9}.
+\end{equation}
+Since $-1 \in C_0$, the number of triangles containing vertex $0$ in $\operatorname{Cay}(\Z_p, C_0)$ is
+\[
+  \operatorname{tri}_0(C_0) = \frac{1}{2}|C_0|(0,0)_3 = \frac{p-1}{6}(0,0)_3.
+\]
+When $L < 0$ is close to $-2\sqrt{p}$, the cyclotomic number $(0,0)_3$ is reduced relative to $p/9$, lowering the triangle density of $\operatorname{Cay}(\Z_p, C_0)$ (although neither $L$ nor $(0,0)_3$ alone determines bipartitionability; see Table~\ref{tab:sweep}). For $p = 313$, $4 \cdot 313 = 1252 = (-35)^2 + 27 \cdot 1^2$, giving $L = -35$, $M = 1$, and $(0,0)_3 = 30$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set $p = 313$, so $|C_0| = 104$ and $|C_1 \cup C_2| = 208$. Define the two disjoint $26$-element subsets of $\{1, \dots, 156\}$:
+\begin{align*}
+  \Delta_1 &= \{1, 19, 27, 30, 33, 36, 40, 42, 44, 48, 51, 53, 56, \\
+           &\qquad 58, 64, 68, 79, 103, 113, 118, 125, 129, 134, 138, 141, 150\}, \\
+  \Delta_2 &= \{5, 6, 7, 8, 23, 25, 35, 39, 49, 52, 61, 71, 73, \\
+           &\qquad 82, 93, 95, 97, 111, 114, 115, 124, 133, 135, 148, 151, 152\}.
+\end{align*}
+Let $S_0 = \pm\Delta_1 \pmod{313}$, $S_1 = \pm\Delta_2 \pmod{313}$, and $S_2 = \Z_{313} \setminus (\{0\} \cup S_0 \cup S_1)$. Assign color $c \in \{0,1,2\}$ to each edge $\{u,v\}$ of $K_{313}$ on vertex set $\Z_{313}$ if $(v - u) \bmod 313 \in S_c$. Direct verification establishes that:
+\begin{enumerate}
+  \item $S_0 \cap S_1 = \emptyset$ and $S_0 \cup S_1 = C_0$, so $S_2 = C_1 \cup C_2$ and $(S_0, S_1, S_2)$ partitions $\Z_{313} \setminus \{0\}$ into symmetric sets of sizes $52$, $52$, and $208$;
+  \item $(S_0 + S_0) \cap S_0 = \emptyset$ and $(S_1 + S_1) \cap S_1 = \emptyset$ in $\Z_{313}$, so colors~$0$ and~$1$ are $K_3$-free;
+  \item the exact clique number of $G_2 = \operatorname{Cay}(\Z_{313}, S_2)$ is $\omega(G_2) = 15$, so color~$2$ is $K_{16}$-free.
+\end{enumerate}
+Hence this coloring is a $(3,3,16; 313)$-coloring of $K_{313}$, proving $R(3,3,16) \ge 314$.
+\end{proof}
+
+\begin{remark}
+The bound $\omega(G_2) = 15$ is tight: the $15$-vertex set
+\[
+  W = \{0, 2, 12, 15, 28, 74, 78, 90, 100, 155, 159, 221, 287, 291, 304\}
+\]
+induces a $K_{15}$ in $G_2$, as all $\binom{15}{2} = 105$ pairwise differences modulo $313$ lie in $C_1 \cup C_2$.
+\end{remark}
+
+\section{Independent Verification and Reproducibility}
+
+To make Theorem~\ref{thm:main} and Proposition~\ref{prop:classification} straightforward to audit, we verified them with self-contained programs distributed as ancillary files:
+
+\begin{enumerate}
+  \item \textbf{Partition and triangle-free audit (\texttt{cleanroom\_verify\_R3316.py}).} Executed via \texttt{python3 cleanroom\_verify\_R3316.py}, this script constructs the adjacency bitmasks of all $\binom{313}{2} = 48{,}828$ edges of $K_{313}$ ($8{,}138$ in color~$0$, $8{,}138$ in color~$1$, and $32{,}552$ in color~$2$), verifies that $(S_0, S_1, S_2)$ is a disjoint symmetric partition with $S_0 \cup S_1 = C_0$, and exhaustively checks all $313$ vertices to confirm $0$ triangles in colors~$0$ and~$1$.
+  \item \textbf{Exact maximum-clique audit (\texttt{cleanroom\_verify\_omega\_313.cpp}).} Compiled and executed via \texttt{g++ -O3 cleanroom\_verify\_omega\_313.cpp -o verify \&\& ./verify}, this program uses vertex-transitivity of $G_2 = \operatorname{Cay}(\Z_{313}, S_2)$ to reduce the problem to the $208$-vertex neighborhood subgraph $H = G_2[S_2]$, since
+  \[
+    \omega(G_2) = 1 + \omega(H) = 1 + \max_{v \in V(H)} \bigl(1 + \omega(H[N_H(v)])\bigr).
+  \]
+  It computes $\omega(H)$ by two distinct exact algorithms: Bron--Kerbosch~\cite{BronKerbosch1973} with the Tomita--Tanaka--Takahashi pivoting rule~\cite{Tomita2006}, and Tomita and Seki's MCQ greedy-coloring branch-and-bound algorithm~\cite{TomitaSeki2003}. Both algorithms independently return $\omega(H) = 14$ (hence $\omega(G_2) = 15$), after which the program explicitly verifies all $105$ edges of the $K_{15}$ witness $W$ extracted from the first search.
+  \item \textbf{Classification audit.} Executed via \texttt{python3 verify\_prop4\_table1.py}, this standalone script reproduces the Gauss parameters, cyclotomic numbers, and OR-Tools CP-SAT satisfiability outcomes for all $45$ primes in Proposition~\ref{prop:classification}.
+\end{enumerate}
+
+\section{Classification of Cubic-Residue Splitting for \texorpdfstring{$p < 500$}{p < 500}}
+
+For every prime $p \equiv 1 \pmod{6}$ with $p < 500$ ($45$ primes in total), we encoded the existence of a symmetric sum-free bipartition $C_0 = (\pm\Delta_1) \sqcup (\pm\Delta_2)$ as a Boolean satisfiability instance. Let $D = C_0 \cap \{1, \dots, (p-1)/2\}$, and for $a \in \Z_p \setminus \{0\}$ define $\operatorname{norm}(a) = \min(a \bmod p, (-a) \bmod p)$. Introduce a Boolean variable $y_d$ for each $d \in D$ (with $y_d = 0$ indicating $d \in \Delta_1$ and $y_d = 1$ indicating $d \in \Delta_2$). For every unordered pair $\{x, y\} \subseteq C_0$ (explicitly including $x = y$) such that $z = (x + y) \bmod p \in C_0$, set $T = \{\operatorname{norm}(x), \operatorname{norm}(y), \operatorname{norm}(z)\}$ and add the two clauses
+\[
+  \bigvee_{d \in T} y_d \qquad \text{and} \qquad \bigvee_{d \in T} \neg y_d,
+\]
+which forbid $T$ from being monochromatic in either color (for $x = y$, $|T| = 2$ and each clause has two literals).
+
+Running OR-Tools CP-SAT on all $45$ instances returned either an explicit satisfying assignment or an unsatisfiable status in under $0.05$ seconds per prime.
+
+\begin{proposition}\label{prop:classification}
+Among all $45$ primes $p \equiv 1 \pmod{6}$ with $p < 500$, the cubic residue subgroup $C_0 \subset \F_p^*$ admits a symmetric sum-free bipartition in $\Z_p$ (allowing one part to be empty, as occurs for $p = 7$ where $|C_0|/2 = 1$) if and only if
+\[
+  p \in \{7, 13, 19, 37, 61, 67, 73, 79, 97, 139, 157, 193, 199, 241, 277, 313\}.
+\]
+\end{proposition}
+
+Table~\ref{tab:sweep} summarizes the Gauss parameters $(L, M)$, cyclotomic number $(0,0)_3$, triangle count $\operatorname{tri}_0(C_0)$, solver status, and exact clique number $\omega(C_1 \cup C_2)$ for representative primes in $[151, 499]$. Every splittable prime with $139 < p < 500$ satisfies $L < 0$; however, $p = 367$ shares $L = -35$ with $p = 313$ and has $(0,0)_3 = 36$ while returning unsatisfiable, and $p = 277$ and $p = 283$ both have $(0,0)_3 = 27$ with opposite outcomes.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Cubic cyclotomic parameters and symmetric sum-free bipartition status of $C_0 \subset \F_p^*$ for representative primes $p \equiv 1 \pmod{6}$ in $[151, 499]$. Dashes (\textnormal{--}) in the final column indicate that $\omega(C_1 \cup C_2)$ was not computed because $C_0$ is already unsatisfiable.}
+\vspace{4pt}
+\label{tab:sweep}
+\begin{tabular}{rrrrrccr}
+\toprule
+$p$ & $L$ & $M$ & $(0,0)_3$ & $\operatorname{tri}_0(C_0)$ & $|C_0|/2$ & Status & $\omega(C_1 \cup C_2)$ \\
+\midrule
+151 & $+19$ & 3 & 18 & 450 & 25 & UNSAT & 11 \\
+157 & $-14$ & 4 & 15 & 390 & 26 & SAT   & 11 \\
+163 & $+25$ & 1 & 20 & 540 & 27 & UNSAT & 10 \\
+181 & $+7$  & 5 & 20 & 600 & 30 & UNSAT & 11 \\
+193 & $-23$ & 3 & 18 & 576 & 32 & SAT   & 13 \\
+199 & $-11$ & 5 & 20 & 660 & 33 & SAT   & 13 \\
+211 & $+13$ & 5 & 24 & 840 & 35 & UNSAT & 11 \\
+229 & $+22$ & 4 & 27 & 1026 & 38 & UNSAT & 11 \\
+241 & $-17$ & 5 & 24 & 960 & 40 & SAT   & 14 \\
+271 & $-29$ & 3 & 26 & 1170 & 45 & UNSAT & 14 \\
+277 & $-26$ & 4 & 27 & 1242 & 46 & SAT   & 15 \\
+283 & $-32$ & 2 & 27 & 1269 & 47 & UNSAT & 13 \\
+\textbf{313} & $\mathbf{-35}$ & \textbf{1} & \textbf{30} & \textbf{1560} & \textbf{52} & \textbf{SAT} & \textbf{15} \\
+331 & $+1$  & 7 & 36 & 1980 & 55 & UNSAT & 14 \\
+337 & $-5$  & 7 & 36 & 2016 & 56 & UNSAT & 14 \\
+367 & $-35$ & 3 & 36 & 2196 & 61 & UNSAT & 15 \\
+373 & $+13$ & 7 & 42 & 2604 & 62 & UNSAT & 14 \\
+379 & $-29$ & 5 & 38 & 2394 & 63 & UNSAT & 17 \\
+433 & $-2$  & 8 & 47 & 3384 & 72 & UNSAT & 15 \\
+463 & $-23$ & 7 & 48 & 3696 & 77 & UNSAT & -- \\
+499 & $-32$ & 6 & 51 & 4233 & 83 & UNSAT & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Concluding Remarks}
+
+Within the tested range $p < 500$, $p = 313$ is the largest prime whose cubic residue subgroup admits a symmetric sum-free bipartition. We also performed bounded auxiliary searches on three targeted extensions: (i)~one-vertex extensions of our fixed $K_{313}$ coloring via independent-set CEGAR search, (ii)~linear (Toeplitz) non-cyclic bipartitions of $C_0$ for $p \in \{331, 337, 367, 373, 433\}$, and (iii)~higher-order cyclotomic splittings ($d \in \{5,7,8,10\}$) for primes $p \le 380$. None of these auxiliary searches produced additional improvements to Table~XIb of~\cite{Radziszowski2026}. Whether any prime $p > 500$ admits a symmetric sum-free bipartition of $C_0$, or whether a $(3,3,16; 314)$-coloring exists, remains open.
+
+\begin{thebibliography}{9}
+
+\bibitem{BerndtEvansWilliams1998}
+B.~C. Berndt, R.~J. Evans, and K.~S. Williams,
+\emph{Gauss and Jacobi Sums},
+Canadian Mathematical Society Series of Monographs and Advanced Texts,
+Wiley-Interscience, New York, 1998.
+
+\bibitem{BronKerbosch1973}
+C.~Bron and J.~Kerbosch,
+Algorithm 457: Finding all cliques of an undirected graph,
+\emph{Communications of the ACM} \textbf{16}(9) (1973), 575--577.
+
+\bibitem{Dauth2026}
+L.~Dauth,
+Neighbourhood counting and new bounds for small three-colour Ramsey numbers,
+preprint (October 2026),
+\href{https://lachy-dauth.github.io/Ramsey_Neighbourhood_Counting.pdf}{lachy-dauth.github.io/Ramsey\_Neighbourhood\_Counting.pdf}.
+
+\bibitem{ExooTatarevic2015}
+G.~Exoo and M.~Tatarevic,
+New lower bounds for 28 classical Ramsey numbers,
+\emph{Electronic Journal of Combinatorics} \textbf{22}(3) (2015), \#P3.11,
+\href{https://arxiv.org/pdf/1504.02403}{arXiv:1504.02403}.
+
+\bibitem{Quantavane2026}
+Quantavane,
+Lower bound $R(3,3,16) \ge 293$,
+public announcement (November 2026),
+\href{https://quantavane.com/achievements/ramsey-numbers/r-3-3-16/}{quantavane.com/achievements/ramsey-numbers/r-3-3-16/}.
+
+\bibitem{Radziszowski2026}
+S.~P. Radziszowski,
+Small Ramsey numbers,
+\emph{Electronic Journal of Combinatorics}, Dynamic Survey DS1, Revision~18 (2026),
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf/}{combinatorics.org/DS1}.
+
+\bibitem{TomitaSeki2003}
+E.~Tomita and T.~Seki,
+An efficient branch-and-bound algorithm for finding a maximum clique,
+in \emph{Discrete Mathematics and Theoretical Computer Science}, Lecture Notes in Computer Science \textbf{2731}, Springer (2003), 278--289.
+
+\bibitem{Tomita2006}
+E.~Tomita, A.~Tanaka, and H.~Takahashi,
+The worst-case time complexity for generating all maximal cliques and computational experiments,
+\emph{Theoretical Computer Science} \textbf{363}(1) (2006), 28--42.
+
+\bibitem{XXER2004}
+X.~Xu, Z.~Xie, G.~Exoo, and S.~P. Radziszowski,
+Constructive lower bounds on classical multicolor Ramsey numbers,
+\emph{Electronic Journal of Combinatorics} \textbf{11}(1) (2004), \#R35.
+
+\end{thebibliography}
+
+\end{document}
