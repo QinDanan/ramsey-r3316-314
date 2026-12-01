@@ -1,9 +1,33 @@
+# Local-only files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+/notes-private/
+/drafts-private/
+/tmp/
+.DS_Store
+Thumbs.db
+
+# LaTeX intermediate files. Keep PDF, TeX, BibTeX, and compiled bibliography files.
 *.aux
+*.blg
+*.fdb_latexmk
+*.fls
 *.log
 *.out
+*.synctex.gz
 *.toc
+
+# Local runtimes and dependency caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+
+# Repository-specific build files
 verify_omega_313
 verify_table1_cliques
-__pycache__/
-*.pyc
-.DS_Store

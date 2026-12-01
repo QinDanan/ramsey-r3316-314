@@ -1,25 +1,22 @@
 cff-version: 1.2.0
-message: "If you use this construction, data, or verification code, please cite the preprint below."
-type: dataset
-title: "Verification Code and Coloring Certificates for: A New Lower Bound R(3,3,16) >= 314 via Cubic Cyclotomy"
+message: Please cite the paper using the preferred citation below.
+title: A New Lower Bound R(3, 3, 16) ≥ 314 via Cubic Cyclotomy
 authors:
-  - family-names: "Cao"
-    given-names: "Sen"
-date-released: "2026-11-29"
-doi: "10.5281/zenodo.24631717"
+- family-names: Cao
+  given-names: Sen
+repository-code: https://github.com/QinDanan/ramsey-r3316-314
 keywords:
-  - "Ramsey numbers"
-  - "cyclic colorings"
-  - "cubic residues"
-  - "cyclotomic numbers"
-  - "sum-free sets"
-license: "CC-BY-4.0"
+- Ramsey numbers
+- cubic cyclotomy
+- cyclic colorings
+- sum-free sets
+- exact verification
 preferred-citation:
-  type: article
-  title: "A New Lower Bound R(3,3,16) >= 314 via Cubic Cyclotomy"
+  type: unpublished
+  title: A New Lower Bound R(3, 3, 16) ≥ 314 via Cubic Cyclotomy
   authors:
-    - family-names: "Cao"
-      given-names: "Sen"
+  - family-names: Cao
+    given-names: Sen
   year: 2026
-  month: 11
-  doi: "10.5281/zenodo.24631717"
+  doi: 10.5281/zenodo.24631717
+  url: https://doi.org/10.5281/zenodo.24631717
