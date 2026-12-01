@@ -37,7 +37,6 @@ REQUIREMENTS & REPRODUCTION COMMANDS:
        python3 verification/verify_prop4_table1.py
 
 ARCHIVE STRUCTURE:
-  paper/R3316_314_final.tex             : Self-contained arXiv LaTeX source (pdfLaTeX)
   verification/README_and_certificate.txt        : This summary and reproduction guide
   verification/cleanroom_verify_R3316.py         : Standalone Python partition & K_3-free verifier
   verification/cleanroom_verify_omega_313.cpp    : Standalone C++ dual-algorithm clique verifier

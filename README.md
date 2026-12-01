@@ -2,7 +2,7 @@
 
 A cyclic three-coloring of the edges of the complete graph on 313 vertices gives the lower bound R(3, 3, 16) ≥ 314.
 
-**Manuscript** [Read the paper](paper/A_New_Lower_Bound_R3316_314_via_Cubic_Cyclotomy.pdf) · [TeX source](paper/R3316_314_final.tex)
+**Manuscript** [Read the paper (PDF)](paper/A_New_Lower_Bound_R3316_314_via_Cubic_Cyclotomy.pdf)
 
 **Status** Public preprint · **Archive version** v1 · 2026-11-28
 

@@ -2,7 +2,7 @@
 
 ## Manuscript and data
 
-The manuscript PDF, TeX source, and text certificate and data files listed in [LICENSE](LICENSE) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The manuscript PDF and text certificate and data files listed in [LICENSE](LICENSE) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Verification code
 
